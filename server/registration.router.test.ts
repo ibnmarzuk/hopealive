@@ -280,7 +280,7 @@ describe("registration.submitReceipt (manual — stores evidence, never auto-con
     expect(result.whatsappGroupUrl).toBeNull();
 
     const stored = await (await getStore()).findByNumber("MIDDLE-001");
-    expect(stored).toMatchObject({ receiptStatus: "submitted", receiptAttempts: 1, paymentStatus: "payment_claimed", verificationStatus: "pending" });
+    expect(stored).toMatchObject({ receiptStatus: "submitted", receiptAttempts: 1, paymentStatus: "under_review", verificationStatus: "pending" });
     expect(stored?.receiptImage).toBe(image);
     expect(stored?.verifiedAt).toBeNull();
     expect(sendPaymentVerifiedEmail).not.toHaveBeenCalled();
@@ -322,10 +322,10 @@ describe("registration.submitReceipt (manual — stores evidence, never auto-con
       numbers.push(r.registrationNumber);
     }
     for (let i = 0; i < 20; i++) {
-      await caller(ip).registration.submitReceipt({ registrationNumber: numbers[i], guardianPhone: "0805 778 2932", imageDataUrl: image });
+      await caller(ip).registration.submitReceipt({ registrationNumber: numbers[i], guardianPhone: "0805 778 2932", imageDataUrl: `${image}${"A".repeat(i + 1)}` });
     }
     await expect(
-      caller(ip).registration.submitReceipt({ registrationNumber: numbers[20], guardianPhone: "0805 778 2932", imageDataUrl: image }),
+      caller(ip).registration.submitReceipt({ registrationNumber: numbers[20], guardianPhone: "0805 778 2932", imageDataUrl: `${image}${"A".repeat(30)}` }),
     ).rejects.toThrow(/too many uploads/i);
   });
 });

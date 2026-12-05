@@ -465,13 +465,24 @@ export const appRouter = router({
           submittedAt: new Date(),
         });
       } catch (error) {
-        console.error("[Receipt AI] Analysis failed:", error);
-        throw new TRPCError({
-          code: "PRECONDITION_FAILED",
-          message: error instanceof Error && error.message === "GEMINI_API_KEY is not configured"
-            ? "Receipt screening is temporarily unavailable. Please try again later or contact the organisers."
-            : "We could not screen this receipt right now. Please try again in a moment.",
-        });
+        // Screening is advisory. If it is unavailable, keep the upload as evidence for manual admin review.
+        console.error("[Receipt AI] Analysis unavailable, falling back to manual review:", error);
+        analysis = {
+          decision: "review" as const,
+          isReceipt: true,
+          paymentStatus: "unknown" as const,
+          bankOrPlatform: null,
+          senderName: null,
+          receiverName: null,
+          receiverAccountNumber: null,
+          amountNgn: null,
+          transactionDateTime: null,
+          transactionReference: null,
+          confidence: 0,
+          reasons: ["Automatic receipt screening was unavailable. An administrator will review this receipt manually."],
+          checkedAt: new Date().toISOString(),
+          transactionAgeMinutes: null,
+        };
       }
 
       // Detect both reused transaction references and byte-identical receipt images.
