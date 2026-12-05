@@ -30,7 +30,7 @@ export const GROUP_PREFIXES: Record<ClassGroup, string> = {
 export const SCHOOL_CLASSES: string[] = Object.values(CLASS_GROUPS).flatMap(classes => [...classes]);
 
 /** Maximum number of participants allowed in one family registration. */
-export const MAX_FAMILY_PARTICIPANTS = 30;
+export const MAX_FAMILY_PARTICIPANTS = 15;
 
 /** Returns the class group for a school class, or `null` when unknown. */
 export function findClassGroup(schoolClass: string): ClassGroup | null {

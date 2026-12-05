@@ -30,7 +30,7 @@ schema. The checked-in migrations are the source of truth for a new Supabase dat
 ## Registration and email flow
 
 1. The browser validates against `shared/registration.ts` (the same schema the server uses).
-2. Families of 2–6 children register together via `registration.createFamily`. Each child gets a
+2. Families of 2–15 children register together via `registration.createFamily`. Each child gets a
    class-group ID (`MIDDLE-001`); the family shares one `HA-…` passkey for a single payment and
    receipt. Email is optional.
 3. `registration.create` / `createFamily` rate-limit, re-validate, and reject duplicates — a

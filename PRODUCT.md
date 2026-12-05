@@ -19,7 +19,7 @@ Hope-Alive's website supports the IVC 2026 camping programme in Ilorin. It lets 
 
 ## Positioning
 
-Registration is saved before payment. Families registering two to six children can use one family passkey and one transfer while each child retains an individual registration ID. Payment evidence is reviewed by staff; an uploaded receipt does not itself confirm payment.
+Registration is saved before payment. Families registering two to fifteen children can use one family passkey and one transfer while each child retains an individual registration ID. Payment evidence is reviewed by staff; an uploaded receipt does not itself confirm payment.
 
 ## Operating Context
 

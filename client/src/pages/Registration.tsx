@@ -296,7 +296,7 @@ export default function Registration() {
   const introCopy =
     view === "resume" ? "Use the registration ID or family passkey, plus the phone number from registration. We will bring the saved record back."
     : view === "payment" ? "Pay by bank transfer, then upload your receipt. Our team confirms your payment using the ID or family passkey as the reference."
-    : "Register one child or a family of up to 30 for the Islamic Vacation Course camping programme in Ilorin.";
+    : `Register one child or a family of up to ${MAX_FAMILY_PARTICIPANTS} for the Islamic Vacation Course camping programme in Ilorin.`;
 
   return (
     <div className="registration-page">
@@ -326,8 +326,18 @@ export default function Registration() {
                 <p>Each child gets an individual ID. Families share one passkey and can pay with one transfer and receipt.</p>
               </div>
 
-              <label>Registration type<select value={registrationType} onChange={event => { const value = event.target.value as "individual" | "family"; setRegistrationType(value); if (value === "individual") setParticipants(current => [current[0]]); else if (participants.length < 2) setParticipants(current => [...current, { studentName: "", schoolClass: "" }]); }}><option value="individual">Individual · one child</option><option value="family">Family · 2 to 30 children</option></select></label>
-              {registrationType === "family" && <label>Number of children<select value={participants.length} onChange={event => { const count = Number(event.target.value); setParticipants(current => Array.from({ length: count }, (_, index) => current[index] ?? { studentName: "", schoolClass: "" })); }}>{Array.from({ length: MAX_FAMILY_PARTICIPANTS - 1 }, (_, index) => index + 2).map(count => <option key={count} value={count}>{count} children</option>)}</select></label>}
+              <label>How many children are you registering?
+                <select
+                  value={registrationType === "family" ? participants.length : 1}
+                  onChange={event => {
+                    const count = Number(event.target.value);
+                    setRegistrationType(count > 1 ? "family" : "individual");
+                    setParticipants(current => Array.from({ length: count }, (_, index) => current[index] ?? { studentName: "", schoolClass: "" }));
+                  }}
+                >
+                  {Array.from({ length: MAX_FAMILY_PARTICIPANTS }, (_, index) => index + 1).map(count => <option key={count} value={count}>{count === 1 ? "1 child" : `${count} children (family)`}</option>)}
+                </select>
+              </label>
 
               {visibleParticipants.map((participant, index) => (
                 <div className="participant-entry" key={index}>

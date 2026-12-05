@@ -146,16 +146,16 @@ describe("familyRegistrationInputSchema", () => {
     expect(familyRegistrationInputSchema.safeParse(familyValid).success).toBe(true);
   });
 
-  it("accepts a family with thirty participants", () => {
-    const participants = Array.from({ length: 30 }, (_, index) => ({
+  it("accepts a family with fifteen participants", () => {
+    const participants = Array.from({ length: 15 }, (_, index) => ({
       studentName: `Participant ${index + 1}`,
       schoolClass: "Basic 4",
     }));
     expect(familyRegistrationInputSchema.safeParse({ ...familyValid, participants }).success).toBe(true);
   });
 
-  it("rejects a family with more than thirty participants", () => {
-    const participants = Array.from({ length: 31 }, (_, index) => ({
+  it("rejects a family with more than fifteen participants", () => {
+    const participants = Array.from({ length: 16 }, (_, index) => ({
       studentName: `Participant ${index + 1}`,
       schoolClass: "Basic 4",
     }));
