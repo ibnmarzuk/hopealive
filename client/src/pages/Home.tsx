@@ -87,7 +87,7 @@ const faqs = [
   {
     question: "Where and when is IVC 2026?",
     answer:
-      "The camp runs from 23rd–28th December, 2026 at Ethical College, behind Okin Filling Station, Opposite Agric, Zango Road, Ilorin.",
+      "The camp runs from 22nd–26th December, 2026 at Ethical College, behind Okin Filling Station, Opposite Agric, Zango Road, Ilorin. Arrival is from 2 p.m. on Tuesday 22nd December, and departure is by 1 p.m. on Saturday 26th December.",
   },
   {
     question: "How can I support or enquire?",
@@ -147,7 +147,7 @@ export default function Home() {
         <section className="hero-section">
           <div className="hero-copy">
             <h1>A week of faith, <em>learning and lasting memories.</em></h1>
-            <p className="hero-lede">Six days of faith, learning and community in Ilorin. Register one participant or a family of up to 15; your place is saved before payment.</p>
+            <p className="hero-lede">Five days of faith, learning and community in Ilorin. Register one participant or a family of up to 15; your place is saved before payment.</p>
             <div className="hero-actions">
               <a className="button button--ink button--lg" href="/register">Register a participant <ArrowUpRight size={18} /></a>
               <a className="text-link" href="/register?mode=continue">Continue a registration <span>↘</span></a>
@@ -166,7 +166,7 @@ export default function Home() {
             <div className="hero-sticker hero-sticker--top">IVC <span>field</span> guide</div>
             <div className="hero-info-card">
               <div className="hero-info-card__top"><span>Camping programme</span><span className="status-pill"><i /> Registration open</span></div>
-              <strong>23rd–28th December 2026</strong>
+              <strong>22nd–26th December 2026</strong>
               <small>Ethical College · Ilorin</small>
               <div className="hero-info-card__rule" />
               <div className="hero-info-card__bottom"><span><MapPin size={14} /> Zango Road</span><span>Community programme</span></div>
@@ -177,7 +177,7 @@ export default function Home() {
 
         <section className="signal-strip" aria-label="Course highlights">
           <div><span className="signal-icon"><Users size={17} /></span><span><strong>For the whole community</strong><small>children, students, workers and parents</small></span></div>
-          <div><span className="signal-icon"><CalendarDays size={17} /></span><span><strong>23rd–28th December</strong><small>IVC 2026 camping programme</small></span></div>
+          <div><span className="signal-icon"><CalendarDays size={17} /></span><span><strong>22nd–26th December</strong><small>Arrive Tue 22nd, 2 p.m. · Leave Sat 26th, 1 p.m.</small></span></div>
           <div><span className="signal-icon"><ShieldCheck size={17} /></span><span><strong>Register before you pay</strong><small>your place is saved immediately</small></span></div>
         </section>
 
@@ -206,11 +206,11 @@ export default function Home() {
         <section id="why" className="story-section section-padding">
           <div className="story-aside">
             <p className="story-aside__title">A community course for every generation.</p>
-            <span className="story-aside__date">23–28 December 2026<br />Ilorin, Nigeria</span>
+            <span className="story-aside__date">22–26 December 2026<br />Ilorin, Nigeria</span>
           </div>
           <div className="story-content">
             <h2>Learn, reflect and grow together.</h2>
-            <p className="story-intro">The Islamic Vacation Course brings faith, education and community together in a six-day camping programme.</p>
+            <p className="story-intro">The Islamic Vacation Course brings faith, education and community together in a five-day camping programme.</p>
             <div className="story-columns">
               <p>Participants include Muslim children, students, workers and parents. The programme makes room for learning, reflection and shared responsibility.</p>
               <p>Families can register siblings together, keep each child’s registration ID, and use one family passkey for a shared payment.</p>
@@ -245,7 +245,8 @@ export default function Home() {
             <a className="button button--ink" href="/register">Register a participant <ArrowUpRight size={18} /></a>
           </div>
           <div className="details-list">
-            <div className="detail-row"><span className="detail-icon"><CalendarDays size={19} /></span><div><span className="detail-label">Date</span><strong>23rd–28th December, 2026</strong><p>Six days of camping, learning and community</p></div></div>
+            <div className="detail-row"><span className="detail-icon"><CalendarDays size={19} /></span><div><span className="detail-label">Date</span><strong>22nd–26th December, 2026</strong><p>Five days of camping, learning and community</p></div></div>
+            <div className="detail-row"><span className="detail-icon"><Clock3 size={19} /></span><div><span className="detail-label">Arrival &amp; departure</span><strong>Arrive Tuesday 22nd, from 2 p.m.</strong><p>Depart Saturday 26th December by 1 p.m.</p></div></div>
             <div className="detail-row"><span className="detail-icon"><MapPin size={19} /></span><div><span className="detail-label">Venue</span><strong>Ethical College, Ilorin</strong><p>Behind Okin Filling Station, Opposite Agric, Zango Road, Ilorin</p></div></div>
             <div className="detail-row"><span className="detail-icon"><Users size={19} /></span><div><span className="detail-label">Categories</span><strong>Muslim children, students, workers and parents</strong><p>A community programme for every generation</p></div></div>
             <div className="detail-row"><span className="detail-icon"><Clock3 size={19} /></span><div><span className="detail-label">Registration</span><strong>Open now — pay later</strong><p>Your place is saved before payment is made</p></div></div>

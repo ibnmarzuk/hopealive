@@ -631,7 +631,7 @@ export default function Registration() {
           <section className="camp-pass-print" aria-label="IVC camp registration pass">
             <header className="camp-pass-print__header">
               <div className="camp-pass-print__brand"><span>HA</span><strong>Hope-Alive Muslim Foundation</strong></div>
-              <div className="camp-pass-print__event"><strong>Islamic Vacation Course 2026</strong><span>Ethical College · Zango Road, Ilorin · 23–28 December 2026</span></div>
+              <div className="camp-pass-print__event"><strong>Islamic Vacation Course 2026</strong><span>Ethical College · Zango Road, Ilorin · 22–26 December 2026 · Arrive Tue 22nd from 2 p.m. · Leave Sat 26th by 1 p.m.</span></div>
             </header>
             <h1>Registration invoice &amp; camp pass</h1>
             <p className="camp-pass-print__notice">Present this pass at camp registration. Payment is not confirmed until the status below says “Payment confirmed.”</p>

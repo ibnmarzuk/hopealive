@@ -26,7 +26,7 @@ Registration is saved before payment. Families registering two to fifteen childr
 - Public visitors use the site to learn about the programme, register, pay by bank transfer, and optionally upload a receipt image.
 - Staff review participant and family records, confirm or reject payments, and record camp check-in.
 - The camp pass is intended to be printable or saved and presented at the registration desk.
-- Confirmed camp facts to preserve from the existing website: 23–28 December 2026; Ethical College, behind Okin Filling Station, opposite Agric, Zango Road, Ilorin; WhatsApp support at 08057782932.
+- Confirmed camp facts to preserve from the existing website: 22–26 December 2026 (arrival from 2 p.m. Tuesday 22 December, departure by 1 p.m. Saturday 26 December); Ethical College, behind Okin Filling Station, opposite Agric, Zango Road, Ilorin; WhatsApp support at 08057782932.
 - Donation instructions shown on the website identify Hope-alive Muslim Found., Jaiz Bank, account 0019871510. Do not imply automatic donation processing or verification.
 
 ## Capabilities and Constraints

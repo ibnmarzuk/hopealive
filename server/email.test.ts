@@ -68,7 +68,7 @@ describe("registration email template", () => {
     expect(html).toContain("Aisha Ibrahim");
     expect(html).toContain("Basic 4");
     expect(html).toContain("0019871510");
-    expect(html).toContain("23rd &ndash; 28th December, 2026".replace("&ndash;", "–"));
+    expect(html).toContain("22nd &ndash; 26th December, 2026".replace("&ndash;", "–"));
   });
 
   it("links back to the site when APP_URL is known", () => {

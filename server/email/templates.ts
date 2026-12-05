@@ -27,7 +27,9 @@ const SAGE_LIGHT = "#e5ebe0";
 const LINE = "#dcd8cf";
 
 const CAMP = {
-  dates: "23rd – 28th December, 2026",
+  dates: "22nd – 26th December, 2026",
+  arrival: "Tuesday 22nd December, from 2 p.m.",
+  departure: "Saturday 26th December, by 1 p.m.",
   venue: "Ethical College, Ilorin",
   address: "Behind Okin Filling Station, Opposite Agric, Zango Road, Ilorin",
   accountName: PAYMENT_DETAILS.accountName,
@@ -118,6 +120,8 @@ export function registrationEmailHtml(data: RegistrationEmailData): string {
       ${detailRow("Registration fee", formatNaira(data.feeNgn))}
       ${detailRow("Contact phone", data.guardianPhone)}
       ${detailRow("Dates", CAMP.dates)}
+      ${detailRow("Arrival", CAMP.arrival)}
+      ${detailRow("Departure", CAMP.departure)}
       ${detailRow("Venue", CAMP.venue, true)}
     </table>
     <p style="margin:4px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:${INK_SOFT};">${escapeHtml(CAMP.address)}</p>
@@ -168,6 +172,8 @@ export function registrationEmailText(data: RegistrationEmailData): string {
     `Registration fee: ${formatNaira(data.feeNgn)}`,
     `Contact phone: ${data.guardianPhone}`,
     `Dates:         ${CAMP.dates}`,
+    `Arrival:       ${CAMP.arrival}`,
+    `Departure:     ${CAMP.departure}`,
     `Venue:         ${CAMP.venue}`,
     `               ${CAMP.address}`,
     "",
@@ -266,6 +272,8 @@ export function paymentVerifiedEmailHtml(data: PaymentVerifiedEmailData): string
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
       ${detailRow("Registration fee", formatNaira(data.feeNgn))}
       ${detailRow("Dates", CAMP.dates)}
+      ${detailRow("Arrival", CAMP.arrival)}
+      ${detailRow("Departure", CAMP.departure)}
       ${detailRow("Venue", CAMP.venue, true)}
     </table>
     <p style="margin:4px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:${INK_SOFT};">${escapeHtml(CAMP.address)}</p>
