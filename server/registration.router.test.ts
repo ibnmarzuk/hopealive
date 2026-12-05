@@ -20,6 +20,16 @@ vi.mock("./email/resend", () => ({
   maskEmail: (email: string) => `masked:${email}`,
 }));
 
+// Receipt screening is mocked as "readable but needs a human look" so uploads land in the admin queue.
+vi.mock("./receiptAi", () => ({
+  analyzePaymentReceipt: async () => ({
+    decision: "review", isReceipt: true, paymentStatus: "unknown", bankOrPlatform: null, senderName: null,
+    receiverName: null, receiverAccountNumber: null, amountNgn: null, transactionDateTime: null,
+    transactionReference: null, confidence: 0.5, reasons: ["Needs manual review."], checkedAt: new Date().toISOString(),
+    transactionAgeMinutes: null,
+  }),
+}));
+
 const { appRouter } = await import("./routers");
 const { resetRateLimits } = await import("./rateLimit");
 const { getStore, resetStoreForTests } = await import("./registrationStore");

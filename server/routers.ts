@@ -465,8 +465,15 @@ export const appRouter = router({
           submittedAt: new Date(),
         });
       } catch (error) {
-        // Screening is advisory. If it is unavailable, keep the upload as evidence for manual admin review.
-        console.error("[Receipt AI] Analysis unavailable, falling back to manual review:", error);
+        console.error("[Receipt AI] Analysis failed:", error);
+        // A missing key is a configuration problem: fail closed so unscreened receipts are never accepted.
+        if (error instanceof Error && error.message === "GEMINI_API_KEY is not configured") {
+          throw new TRPCError({
+            code: "PRECONDITION_FAILED",
+            message: "Receipt screening is temporarily unavailable. Please try again later or contact the organisers.",
+          });
+        }
+        // A transient Gemini outage should not block a genuine payer: keep the upload for manual admin review.
         analysis = {
           decision: "review" as const,
           isReceipt: true,
