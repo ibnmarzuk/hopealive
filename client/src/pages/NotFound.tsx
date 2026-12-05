@@ -2,12 +2,7 @@ import { ArrowUpRight, Compass, Home } from "lucide-react";
 import { useLocation } from "wouter";
 
 function Mark() {
-  return (
-    <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#254033]/15 bg-[#f9f4e8] shadow-[0_12px_30px_rgba(33,53,47,0.12)]" aria-hidden="true">
-      <span className="absolute h-6 w-6 rounded-full border-[3px] border-[#254033]" />
-      <span className="absolute h-3 w-3 -translate-y-2 rounded-full bg-[#d5a25d]" />
-    </span>
-  );
+  return <img src="/hopealive-logo.svg" alt="" width={48} height={48} className="brand-logo" aria-hidden="true" />;
 }
 
 export default function NotFound() {

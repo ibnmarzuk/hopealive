@@ -301,7 +301,7 @@ export default function Registration() {
   return (
     <div className="registration-page">
       <header className="registration-header">
-        <a className="registration-brand" href="/" aria-label="Back to Hope-Alive home"><span className="registration-brand-mark">HA</span><span><strong>hope-alive</strong><small>Muslim Foundation</small></span></a>
+        <a className="registration-brand" href="/" aria-label="Back to Hope-Alive home"><img className="brand-logo" src="/hopealive-logo.svg" alt="" width={36} height={36} aria-hidden="true" /><span><strong>hope-alive</strong><small>Muslim Foundation</small></span></a>
         <a className="registration-back" href="/"><ArrowLeft size={16} /> Back to website</a>
       </header>
 
@@ -322,7 +322,7 @@ export default function Registration() {
           {view === "form" && (
             <form className="simple-form" onSubmit={handleRegister} noValidate>
               <div className="form-heading">
-                <h2>Register a child or family.</h2>
+                <h2>Who is registering?</h2>
                 <p>Each child gets an individual ID. Families share one passkey and can pay with one transfer and receipt.</p>
               </div>
 
@@ -518,7 +518,7 @@ export default function Registration() {
                   <h2>Pay, then keep<br /><em>your ID.</em></h2>
                   <p>{record.familyCode
                     ? "Transfer the full amount using the family passkey as the reference. One receipt covers every participant in this family; our team confirms it in the dashboard."
-                    : "Transfer the fee using the registration ID as the reference, then upload your receipt screenshot. Receipt upload is required before payment review."}</p>
+                    : "Transfer the fee using the registration ID as the reference, then upload your receipt screenshot."}</p>
                   <button className="button button--outline button--full" type="button" onClick={() => window.print()}><Printer size={17} /> Print / save camp pass</button>
 
                   <div className="registration-number-card">
@@ -581,7 +581,7 @@ export default function Registration() {
 
                   {showUploader && (
                     <div className="receipt-upload">
-                      <p className="receipt-upload__intro"><CreditCard size={15} /> Required: upload your receipt screenshot before the payment can be reviewed. Submitting it does <strong>not</strong> confirm payment — our team reviews every payment.</p>
+                      <p className="receipt-upload__intro"><CreditCard size={15} /> <span>Upload your receipt screenshot so we can review your payment. Uploading it does <strong>not</strong> confirm payment — our team checks every payment.</span></p>
                       <input
                         ref={fileInputRef}
                         id="receipt-file"

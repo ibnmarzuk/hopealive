@@ -46,7 +46,7 @@ const registerSteps = [
   {
     number: "01",
     title: "Fill the short form",
-    copy: "Register one child, or a family of 2 to 30. We need each name, class and a phone number. Email is optional.",
+    copy: "Register one child, or a family of up to 15. We need each name, class and a phone number. Email is optional.",
     icon: Users,
   },
   {
@@ -97,12 +97,8 @@ const faqs = [
 ];
 
 function Mark({ compact = false }: { compact?: boolean }) {
-  return (
-    <span className={compact ? "brand-mark brand-mark--compact" : "brand-mark"} aria-hidden="true">
-      <span className="brand-mark__moon" />
-      <span className="brand-mark__star" />
-    </span>
-  );
+  const size = compact ? 31 : 36;
+  return <img src="/hopealive-logo.svg" alt="" width={size} height={size} className="brand-logo" aria-hidden="true" />;
 }
 
 export default function Home() {

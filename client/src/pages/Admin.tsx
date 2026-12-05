@@ -301,7 +301,7 @@ export default function Admin() {
   return (
     <div className="admin-page">
       <header className="admin-header">
-        <a className="registration-brand" href="/"><span className="registration-brand-mark">HA</span><span><strong>hope-alive</strong><small>Admin dashboard</small></span></a>
+        <a className="registration-brand" href="/"><img className="brand-logo" src="/hopealive-logo.svg" alt="" width={36} height={36} aria-hidden="true" /><span><strong>hope-alive</strong><small>Admin dashboard</small></span></a>
         <div className="admin-header__actions">
           <button className="plain-action" type="button" onClick={() => adminLogout.mutate()} disabled={adminLogout.isPending}><LogOut size={15} /> Sign out</button>
           <a className="registration-back" href="/"><ArrowLeft size={16} /> Website</a>
@@ -366,14 +366,14 @@ export default function Admin() {
                 const payment = paymentSummary(item);
                 return (
                   <tr key={item.id}>
-                    <td>
+                    <td data-label="Participant">
                       <button className="admin-link" type="button" onClick={() => setOpenId(item.id)}>{item.studentName}</button>
                       <small>{item.schoolClass}</small>
                     </td>
-                    <td>{item.classGroup}</td>
-                    <td><code>{item.registrationNumber}</code>{item.familyCode && <small>Family · {item.familyCode}</small>}</td>
-                    <td><span>{item.guardianPhone}</span><small>Registered {formatDate(item.createdAt)}</small></td>
-                    <td>
+                    <td data-label="Group">{item.classGroup}</td>
+                    <td data-label="Registration ID"><code>{item.registrationNumber}</code>{item.familyCode && <small>Family · {item.familyCode}</small>}</td>
+                    <td data-label="Contact"><span>{item.guardianPhone}</span><small>Registered {formatDate(item.createdAt)}</small></td>
+                    <td data-label="Payment">
                       <span className={`receipt-pill receipt-pill--${payment.tone}`}>{payment.label}</span>
                       {item.feeNgn != null && <small>Expected: ₦{item.feeNgn.toLocaleString("en-NG")}</small>}
                       <small className={`pricing-tag pricing-tag--${registrationPricingPhase(item.createdAt) === "Early bird" ? "early" : registrationPricingPhase(item.createdAt) === "Second phase" ? "second" : "none"}`}>
@@ -383,11 +383,11 @@ export default function Admin() {
                         View details{item.receiptStatus === "submitted" ? " & evidence" : ""}
                       </button>
                     </td>
-                    <td>
+                    <td data-label="Camp">
                       <span className={`receipt-pill receipt-pill--${item.verificationStatus === "verified" ? "verified" : "none"}`}>{item.checkedInAt ? "Checked in" : item.verificationStatus === "verified" ? "Awaiting arrival" : "Not eligible"}</span>
                       <small>{item.entitlementsEligible ? "Eligible for entitlements" : "Not eligible"}</small>
                     </td>
-                    <td>
+                    <td data-label="Set status">
                       <select
                         value={item.paymentStatus}
                         onChange={event => {
