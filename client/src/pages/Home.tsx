@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { REGISTRATION_CLOSED_MESSAGE } from "@shared/registration";
 
 const heroImage = "/islamic-camp-environment.svg";
 
@@ -135,9 +136,9 @@ export default function Home() {
           <a href="#how" onClick={closeMenu}>How to register</a>
           <a href="#details" onClick={closeMenu}>Camp details</a>
           <a href="#support" onClick={closeMenu}>Donate</a>
-          <a className="nav-cta nav-cta--mobile" href="/register" onClick={closeMenu}>Register now <ArrowUpRight size={16} /></a>
+          <a className="nav-cta nav-cta--mobile" href="/register" onClick={closeMenu}>Registration closed <ArrowUpRight size={16} /></a>
         </nav>
-        <a className="nav-cta nav-cta--desktop" href="/register">Register now <ArrowUpRight size={16} /></a>
+        <a className="nav-cta nav-cta--desktop" href="/register">Registration closed <ArrowUpRight size={16} /></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(value => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -147,15 +148,15 @@ export default function Home() {
         <section className="hero-section">
           <div className="hero-copy">
             <h1>A week of faith, <em>learning and lasting memories.</em></h1>
-            <p className="hero-lede">Five days of faith, learning and community in Ilorin. Register one participant or a family of up to 15; your place is saved before payment.</p>
+            <p className="hero-lede">Five days of faith, learning and community in Ilorin. {REGISTRATION_CLOSED_MESSAGE}</p>
             <div className="hero-actions">
-              <a className="button button--ink button--lg" href="/register">Register a participant <ArrowUpRight size={18} /></a>
+              <a className="button button--ink button--lg" href="/register">Registration closed <ArrowUpRight size={18} /></a>
               <a className="text-link" href="/register?mode=continue">Continue a registration <span>↘</span></a>
             </div>
             <ul className="hero-assurances">
-              <li><Check size={14} /> Free to register — pay later</li>
-              <li><Check size={14} /> One child or a family of up to 15</li>
-              <li><Check size={14} /> Email optional</li>
+              <li><Check size={14} /> New registrations are closed</li>
+              <li><Check size={14} /> Existing registrations can continue</li>
+              <li><Check size={14} /> Payment and receipt upload remain available</li>
             </ul>
           </div>
           <div className="hero-visual">
@@ -165,7 +166,7 @@ export default function Home() {
             </div>
             <div className="hero-sticker hero-sticker--top">IVC <span>field</span> guide</div>
             <div className="hero-info-card">
-              <div className="hero-info-card__top"><span>Camping programme</span><span className="status-pill"><i /> Registration open</span></div>
+              <div className="hero-info-card__top"><span>Camping programme</span><span className="status-pill"><i /> Registration closed</span></div>
               <strong>22nd–26th December 2026</strong>
               <small>Ethical College · Ilorin</small>
               <div className="hero-info-card__rule" />
@@ -178,7 +179,7 @@ export default function Home() {
         <section className="signal-strip" aria-label="Course highlights">
           <div><span className="signal-icon"><Users size={17} /></span><span><strong>For the whole community</strong><small>children, students, workers and parents</small></span></div>
           <div><span className="signal-icon"><CalendarDays size={17} /></span><span><strong>22nd–26th December</strong><small>Arrive Tue 22nd, 2 p.m. · Leave Sat 26th, 1 p.m.</small></span></div>
-          <div><span className="signal-icon"><ShieldCheck size={17} /></span><span><strong>Register before you pay</strong><small>your place is saved immediately</small></span></div>
+          <div><span className="signal-icon"><ShieldCheck size={17} /></span><span><strong>Existing registrations stay open</strong><small>continue payment and receipt upload</small></span></div>
         </section>
 
         <section id="how" className="steps-section section-padding">
@@ -186,7 +187,7 @@ export default function Home() {
             <div>
               <h2>Registration, in<br /><em>three clear steps.</em></h2>
             </div>
-            <p>Registration is open to every participant. Siblings can register together, share one payment, and still receive their own IDs.</p>
+            <p>{REGISTRATION_CLOSED_MESSAGE} Existing registrants can still use their ID or family passkey to continue.</p>
           </div>
           <div className="steps-grid">
             {registerSteps.map(({ number, title, copy, icon: Icon }) => (
@@ -198,8 +199,8 @@ export default function Home() {
             ))}
           </div>
           <div className="steps-cta">
-            <a className="button button--ink button--lg" href="/register">Start registration <ArrowUpRight size={18} /></a>
-            <span>No payment needed to reserve a place.</span>
+            <a className="button button--ink button--lg" href="/register">View registration status <ArrowUpRight size={18} /></a>
+            <span>Already registered? Continue using your ID or family passkey.</span>
           </div>
         </section>
 
@@ -215,7 +216,7 @@ export default function Home() {
               <p>Participants include Muslim children, students, workers and parents. The programme makes room for learning, reflection and shared responsibility.</p>
               <p>Families can register siblings together, keep each child’s registration ID, and use one family passkey for a shared payment.</p>
             </div>
-            <a href="/register" className="text-link">Register a participant <ArrowUpRight size={16} /></a>
+            <a href="/register" className="text-link">Registration closed <ArrowUpRight size={16} /></a>
           </div>
         </section>
 
@@ -235,21 +236,21 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="programme-note"><span className="note-line" /><p>Registration is saved before payment. Payment is confirmed separately by the Hope-Alive team.</p><a href="/register">Start registration <ArrowUpRight size={16} /></a></div>
+          <div className="programme-note"><span className="note-line" /><p>{REGISTRATION_CLOSED_MESSAGE} Payment and receipt upload remain available for existing registrations.</p><a href="/register?mode=continue">Continue a registration <ArrowUpRight size={16} /></a></div>
         </section>
 
         <section id="details" className="details-section section-padding">
           <div className="details-intro">
             <h2>A meaningful<br /><em>December.</em></h2>
             <p>Everything you need to know before you register a participant for this year’s Islamic Vacation Course.</p>
-            <a className="button button--ink" href="/register">Register a participant <ArrowUpRight size={18} /></a>
+            <a className="button button--ink" href="/register">Registration closed <ArrowUpRight size={18} /></a>
           </div>
           <div className="details-list">
             <div className="detail-row"><span className="detail-icon"><CalendarDays size={19} /></span><div><span className="detail-label">Date</span><strong>22nd–26th December, 2026</strong><p>Five days of camping, learning and community</p></div></div>
             <div className="detail-row"><span className="detail-icon"><Clock3 size={19} /></span><div><span className="detail-label">Arrival &amp; departure</span><strong>Arrive Tuesday 22nd, from 2 p.m.</strong><p>Depart Saturday 26th December by 1 p.m.</p></div></div>
             <div className="detail-row"><span className="detail-icon"><MapPin size={19} /></span><div><span className="detail-label">Venue</span><strong>Ethical College, Ilorin</strong><p>Behind Okin Filling Station, Opposite Agric, Zango Road, Ilorin</p></div></div>
             <div className="detail-row"><span className="detail-icon"><Users size={19} /></span><div><span className="detail-label">Categories</span><strong>Muslim children, students, workers and parents</strong><p>A community programme for every generation</p></div></div>
-            <div className="detail-row"><span className="detail-icon"><Clock3 size={19} /></span><div><span className="detail-label">Registration</span><strong>Open now — pay later</strong><p>Your place is saved before payment is made</p></div></div>
+              <div className="detail-row"><span className="detail-icon"><Clock3 size={19} /></span><div><span className="detail-label">Registration</span><strong>Closed for this year</strong><p>{REGISTRATION_CLOSED_MESSAGE}</p></div></div>
           </div>
         </section>
 
@@ -298,15 +299,15 @@ export default function Home() {
           <div className="final-cta__shape final-cta__shape--one" />
           <div className="final-cta__shape final-cta__shape--two" />
           <h2>Give them a week<br /><em>they’ll carry forward.</em></h2>
-          <p>Reserve a place at the IVC 2026 camping programme. It takes about a minute, and payment can wait.</p>
-          <a className="button button--ink button--lg" href="/register">Register a participant <ArrowUpRight size={18} /></a>
+          <p>{REGISTRATION_CLOSED_MESSAGE} Existing registrants can still continue payment and upload their receipt.</p>
+          <a className="button button--ink button--lg" href="/register">Registration closed <ArrowUpRight size={18} /></a>
           <a className="text-link text-link--on-sage" href="/register?mode=continue">Continue a registration <span>↘</span></a>
         </section>
       </main>
 
       <footer className="site-footer">
         <div className="footer-brand"><a href="#top" className="wordmark wordmark--footer"><Mark compact /><span><strong>hope-alive</strong><small>Muslim foundation</small></span></a><p>Faith · Education · Community<br />Together, we can build a brighter future.</p></div>
-        <div className="footer-links"><div><span>Explore</span><a href="#why">About IVC 2026</a><a href="#how">How to register</a><a href="#details">Camp details</a><a href="/register">Register a participant</a></div><div><span>Connect</span><a href="https://wa.me/2348057782932" target="_blank" rel="noreferrer"><Phone size={14} /> 08057782932</a><a href="#support"><BookOpen size={14} /> Jaiz Bank · 0019871510</a></div></div>
+        <div className="footer-links"><div><span>Explore</span><a href="#why">About IVC 2026</a><a href="#how">How to register</a><a href="#details">Camp details</a><a href="/register">Registration closed</a><a href="/register?mode=continue">Continue a registration</a></div><div><span>Connect</span><a href="https://wa.me/2348057782932" target="_blank" rel="noreferrer"><Phone size={14} /> 08057782932</a><a href="#support"><BookOpen size={14} /> Jaiz Bank · 0019871510</a></div></div>
         <div className="footer-bottom"><span>© 2026 Hope-Alive</span><span>Made with intention.</span><a href="#top">Back to top ↑</a></div>
       </footer>
     </div>

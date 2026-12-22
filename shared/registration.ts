@@ -32,6 +32,10 @@ export const SCHOOL_CLASSES: string[] = Object.values(CLASS_GROUPS).flatMap(clas
 /** Maximum number of participants allowed in one family registration. */
 export const MAX_FAMILY_PARTICIPANTS = 15;
 
+/** New registrations are paused after the 2026 programme; existing records remain accessible. */
+export const NEW_REGISTRATION_OPEN = false;
+export const REGISTRATION_CLOSED_MESSAGE = "Registration is closed for this year. Please check back next year, inshaAllah.";
+
 /** Returns the class group for a school class, or `null` when unknown. */
 export function findClassGroup(schoolClass: string): ClassGroup | null {
   for (const [group, classes] of Object.entries(CLASS_GROUPS) as [ClassGroup, readonly string[]][]) {

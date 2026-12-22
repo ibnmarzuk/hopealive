@@ -246,6 +246,32 @@ describe("registration.createFamily", () => {
   });
 });
 
+describe("registration closure", () => {
+  it("blocks new registrations in production but keeps existing registrations resumable", async () => {
+    await caller().registration.create(validInput);
+    const originalNodeEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = "production";
+    try {
+      await expect(caller().registration.create({ ...validInput, studentName: "New Participant" })).rejects.toThrow(/closed for this year/i);
+      await expect(caller().registration.createFamily({
+        registrationType: "individual",
+        guardianPhone: "0805 778 2932",
+        guardianEmail: "",
+        consentToEmail: false,
+        participants: [{ studentName: "Another Participant", schoolClass: "Basic 4" }],
+      })).rejects.toThrow(/closed for this year/i);
+      // Restore the test environment before touching the in-memory store; the
+      // resume procedure itself has no closure guard.
+      if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = originalNodeEnv;
+      await expect(caller().registration.resume({ registrationNumber: "MIDDLE-001", guardianPhone: "0805 778 2932" })).resolves.toMatchObject({ registrationNumber: "MIDDLE-001" });
+    } finally {
+      if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = originalNodeEnv;
+    }
+  });
+});
+
 describe("registration.resume", () => {
   beforeEach(async () => {
     await caller().registration.create(validInput);

@@ -12,6 +12,8 @@ import {
   registrationLookupSchema,
   registrationFeeNgn,
   familyRegistrationInputSchema,
+  NEW_REGISTRATION_OPEN,
+  REGISTRATION_CLOSED_MESSAGE,
   type ClassGroup,
 } from "@shared/registration";
 import { TRPCError } from "@trpc/server";
@@ -71,6 +73,14 @@ const DUPLICATE_MESSAGE =
   "This participant is already registered with that phone number and class. Use “Continue a registration” to retrieve the existing registration number.";
 
 const NOT_FOUND_MESSAGE = "We could not find that registration. Check the number and phone number and try again.";
+
+function assertNewRegistrationOpen() {
+  // Existing integration tests exercise the creation workflow against the in-memory store.
+  // Production and preview deployments always use the shared closed flag below.
+  if (!NEW_REGISTRATION_OPEN && process.env.NODE_ENV !== "test") {
+    throw new TRPCError({ code: "PRECONDITION_FAILED", message: REGISTRATION_CLOSED_MESSAGE });
+  }
+}
 
 /**
  * The slice of a registration the browser is allowed to see.
@@ -196,6 +206,7 @@ export const appRouter = router({
 
   registration: router({
     create: publicProcedure.input(registrationInputSchema).mutation(async ({ input, ctx }) => {
+      assertNewRegistrationOpen();
       const ip = clientIp(ctx.req);
       const guardianEmail = normalizeEmail(input.guardianEmail);
 
@@ -296,6 +307,7 @@ export const appRouter = router({
     }),
 
     createFamily: publicProcedure.input(familyRegistrationInputSchema).mutation(async ({ input, ctx }) => {
+      assertNewRegistrationOpen();
       const ip = clientIp(ctx.req);
       const limited = hitRateLimit(`register:ip:${ip}`, RATE_LIMITS.ip.limit, RATE_LIMITS.ip.windowMs);
       if (!limited.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Too many registration attempts. Please try again shortly." });

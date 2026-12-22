@@ -25,6 +25,7 @@ import {
   SCHOOL_CLASSES,
   findClassGroup,
   registrationFeeNgn,
+  REGISTRATION_CLOSED_MESSAGE,
   familyRegistrationInputSchema,
   registrationLookupSchema,
 } from "@shared/registration";
@@ -36,7 +37,7 @@ type Outputs = inferRouterOutputs<AppRouter>;
 /** Server-defined public view of a registration; `create` adds the email status. */
 type RegistrationRecord = Outputs["registration"]["resume"] & { emailStatus?: string; familyCode?: string | null; registrationType?: string; members?: { registrationNumber: string; studentName: string; schoolClass: string; classGroup: string; feeNgn: number | null }[] };
 
-type View = "form" | "resume" | "success" | "payment";
+type View = "closed" | "form" | "resume" | "success" | "payment";
 type FieldErrors = Record<string, string>;
 
 /** Maps a zod flatten() result onto the field names used by this form. */
@@ -113,7 +114,7 @@ export default function Registration() {
   const utils = trpc.useUtils();
   const initialMode = new URLSearchParams(window.location.search).get("mode");
 
-  const [view, setView] = useState<View>(initialMode === "continue" ? "resume" : "form");
+  const [view, setView] = useState<View>(initialMode === "continue" ? "resume" : "closed");
   const [guardianEmail, setGuardianEmail] = useState("");
   const [guardianPhone, setGuardianPhone] = useState("");
   const [registrationType, setRegistrationType] = useState<"individual" | "family">("individual");
@@ -288,13 +289,15 @@ export default function Registration() {
   const showUploader = Boolean(record) && !isVerified && !uploadsExhausted && (!isPendingReview || showReupload);
 
   const introHeading =
-    view === "resume" ? <>Continue your<br /><em>registration.</em></>
+    view === "closed" ? <>Registration is<br /><em>closed for now.</em></>
+    : view === "resume" ? <>Continue your<br /><em>registration.</em></>
     : view === "payment" && isVerified ? <>Payment<br /><em>confirmed.</em></>
     : view === "payment" ? <>Payment, made<br /><em>simple.</em></>
     : <>Register a child<br /><em>or family.</em></>;
 
   const introCopy =
-    view === "resume" ? "Use the registration ID or family passkey, plus the phone number from registration. We will bring the saved record back."
+    view === "closed" ? REGISTRATION_CLOSED_MESSAGE
+    : view === "resume" ? "Use the registration ID or family passkey, plus the phone number from registration. We will bring the saved record back."
     : view === "payment" ? "Pay by bank transfer, then upload your receipt. Our team confirms your payment using the ID or family passkey as the reference."
     : `Register one child or a family of up to ${MAX_FAMILY_PARTICIPANTS} for the Islamic Vacation Course camping programme in Ilorin.`;
 
@@ -309,15 +312,30 @@ export default function Registration() {
         <div className="registration-intro">
           <h1>{introHeading}</h1>
           <p>{introCopy}</p>
-          <div className="registration-trust"><ShieldCheck size={17} /><span>Your place is saved before payment. Keep your registration ID safe — it is how we find and confirm your payment.</span></div>
+          {view !== "closed" && <div className="registration-trust"><ShieldCheck size={17} /><span>Your place is saved before payment. Keep your registration ID safe — it is how we find and confirm your payment.</span></div>}
         </div>
 
         <div className="registration-card">
           <div className="registration-progress">
-            <span className={view === "form" || view === "resume" ? "active" : "done"}>1 <b>Register</b></span><i />
+            <span className={view === "form" || view === "resume" ? "active" : view === "closed" ? "" : "done"}>1 <b>Register</b></span><i />
             <span className={view === "success" || (view === "payment" && !isVerified) ? "active" : isVerified ? "done" : ""}>2 <b>Payment</b></span><i />
             <span className={isVerified ? "active" : ""}>3 <b>Confirmed</b></span>
           </div>
+
+          {view === "closed" && (
+            <div className="registration-result">
+              <span className="result-check"><Clock3 size={27} /></span>
+              <span className="section-label">Registration closed</span>
+              <h2>See you<br /><em>next year.</em></h2>
+              <p>{REGISTRATION_CLOSED_MESSAGE}</p>
+              <div className="email-status email-status--ok">
+                <ShieldCheck size={17} />
+                <span>If you already started a registration, you can still continue to payment and upload your receipt.</span>
+              </div>
+              <a className="button button--ink button--full" href="/register?mode=continue">Continue an existing registration <ArrowUpRight size={18} /></a>
+              <button className="plain-action" type="button" onClick={() => setLocation("/")}><ArrowLeft size={15} /> Return to website</button>
+            </div>
+          )}
 
           {view === "form" && (
             <form className="simple-form" onSubmit={handleRegister} noValidate>
@@ -455,7 +473,7 @@ export default function Registration() {
               <button className="button button--ink button--full" type="submit" disabled={lookupPending}>
                 {lookupPending ? "Finding registration…" : "Continue"} <ArrowUpRight size={18} />
               </button>
-              <button className="plain-action" type="button" onClick={() => setView("form")}><ArrowLeft size={15} /> Register a new participant</button>
+              <button className="plain-action" type="button" onClick={() => setView("closed")}><ArrowLeft size={15} /> New registration is closed</button>
             </form>
           )}
 
